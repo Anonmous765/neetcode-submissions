@@ -1,0 +1,20 @@
+class Solution:
+    def maxArea(self, heights: List[int]) -> int:
+
+        def area(ind1, ind2):
+            return min(heights[ind1], heights[ind2]) * abs(ind1 - ind2)
+
+        left, right = 0, len(heights) - 1
+        max_area = area(left, right)
+
+        while left < right:
+            if heights[left] > heights[right]:
+                right -= 1
+            else:
+                left += 1
+            
+            max_area = max(max_area, area(right, left))
+
+
+        return max_area
+
